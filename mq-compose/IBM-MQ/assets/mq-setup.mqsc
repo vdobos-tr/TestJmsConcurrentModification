@@ -1,0 +1,25 @@
+alt qmgr connauth(' ')
+alt qmgr chlauth(disabled)
+refresh security type(connauth)
+
+def chl('NONSSL.SVRCONN') chltype(SVRCONN) trptype(TCP) mcauser('mqm')
+def chl('SYSTEM.ADMIN.SVRCONN') chltype(svrconn) trptype(tcp) mcauser('mqm')
+
+def ql('DEV.NULL')
+def ql('REGQ')
+def ql('REQQ')
+def ql('REPLYQ')
+def ql('ERRQ')
+def ql('MERRQ')
+def ql('DTGQ')
+def ql('FATQ')
+def ql('INFQ')
+def ql('CAMEL.MICRO.WMB.IN')
+def ql('CAMEL.MICRO.WMB.OUT')
+def ql('CAMEL.MICRO.FRONTEND.IN')
+def ql('CAMEL.MICRO.FRONTEND.OUT')
+def ql('CAMEL.MICRO.FRONTEND.ERRQ')
+def ql('CAMEL.MICRO.BACKEND.ERRQ')
+def ql('MDR.IN')
+
+def qm('CAMEL.MODELQ') defsopt(SHARED) SHARE

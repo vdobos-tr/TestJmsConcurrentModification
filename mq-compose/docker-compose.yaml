@@ -1,0 +1,26 @@
+#--env LICENSE=accept --env MQ_QMGR_NAME=QM1 --volume qm1data:/mnt/mqm --publish 1414:1414 --publish 9443:9443 --detach --env MQ_APP_PASSWORD=passw0rd --env MQ_ADMIN_PASSWORD=passw0rd --name QM1 icr.io/ibm-messaging/mq:latest
+services:
+  mq:
+    #image: icr.io/ibm-messaging/mq:latest
+    platform: linux/amd64
+    build: ./IBM-MQ
+    hostname: QM_DEV
+    # not supported by testcontainers :(
+    container_name: QM_DEV
+    networks:
+      - dev-common-net
+    ports:
+      - "1414:1414"
+      #- "9443:9443"
+    environment:
+      LICENSE: accept
+      MQ_QMGR_NAME: QM_DEV
+#      MQ_APP_PASSWORD: passw0rd
+      MQ_ADMIN_PASSWORD: passw0rd
+      #MQ_DEV: false
+      MQ_ENABLE_EMBEDDED_WEB_SERVER: false
+      #MQ_CONNAUTH_USE_HTP: false
+    volumes:
+      - /home/vdobos/Dump/mq_data/QM_DEV/mqm:/mnt/mqm:Z,U
+networks:
+  dev-common-net:
